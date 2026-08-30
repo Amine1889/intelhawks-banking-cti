@@ -1,0 +1,140 @@
+assets:
+- criticality: HIGH
+  hostname: web-server-01
+  id: web-server-01
+  ip: 192.168.2.30
+  os: Ubuntu 22.04
+  services:
+  - name: nginx
+    version: 1.24.0
+  - name: nodejs
+    version: 20.11.0
+  tags:
+  - internet-facing
+  - dmz
+  - web
+  type: server
+- criticality: CRITICAL
+  hostname: db-server-01
+  id: db-server-01
+  ip: 10.0.1.20
+  os: Ubuntu 22.04
+  services:
+  - name: postgresql
+    version: '15.4'
+  - name: redis
+    version: 7.2.3
+  tags:
+  - internal
+  - database
+  - banking-core
+  type: server
+- criticality: CRITICAL
+  hostname: windows-dc-01
+  id: windows-dc-01
+  ip: 10.0.1.5
+  os: Windows Server 2019
+  services:
+  - name: active-directory
+  - name: dns
+  tags:
+  - internal
+  - domain-controller
+  type: server
+- criticality: HIGH
+  hostname: app-server-01
+  id: app-server-01
+  ip: 10.0.1.30
+  os: Ubuntu 22.04
+  services:
+  - name: tomcat
+    version: 10.1.18
+  - name: java
+    version: 17.0.10
+  - name: spring
+    version: 3.2.3
+  tags:
+  - internal
+  - application
+  - banking-core
+  type: server
+- criticality: CRITICAL
+  hostname: firewall-01
+  id: firewall-01
+  ip: 10.0.0.1
+  os: FortiOS 7.4
+  services:
+  - name: fortinet
+    version: 7.4.3
+  tags:
+  - perimeter
+  - network
+  - dmz
+  type: firewall
+- criticality: HIGH
+  hostname: siem-server-01
+  id: siem-server-01
+  ip: 10.0.1.40
+  os: Ubuntu 22.04
+  services:
+  - name: wazuh-manager
+    version: 4.7.3
+  - name: opensearch
+    version: 2.12.0
+  tags:
+  - internal
+  - siem
+  - security
+  type: server
+- criticality: CRITICAL
+  hostname: swift-gateway-01
+  id: swift-gateway-01
+  ip: 10.0.2.10
+  os: Windows Server 2022
+  services:
+  - name: swift-alliance
+    version: 7.5.0
+  - name: openssl
+    version: 3.1.0
+  tags:
+  - internal
+  - swift
+  - banking-core
+  - payment
+  type: server
+- criticality: MEDIUM
+  hostname: NOUR
+  id: Nour
+  ip: 192.168.3.15
+  os: Windows 10
+  services:
+  - name: nginx
+    version: 1.24.0
+  tags: []
+  type: dc
+- criticality: CRITICAL
+  hostname: mail-server-01
+  id: mail-server-01
+  ip: 192.168.3.40
+  os: Ubuntu Server 22.04.5 LTS
+  services:
+  - name: Dovecot
+    version: ''
+  - name: Postfix
+    version: ''
+  tags:
+  - dmz
+  - internet-facing
+  - mail
+  type: server
+- criticality: CRITICAL
+  hostname: FW_Internal
+  id: OPNsense
+  ip: 192.168.22.10
+  os: BSD FREE
+  services:
+  - name: opnsense
+    version: 25.7.11_9
+  tags:
+  - firewall
+  type: firewall

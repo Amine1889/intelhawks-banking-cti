@@ -1,0 +1,76 @@
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: tip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tip_db
+      POSTGRES_USER: tip_user
+      POSTGRES_PASSWORD: tip_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./db/migrations.sql:/docker-entrypoint-initdb.d/02_migrations.sql
+      - ./db/cti_migration.sql:/docker-entrypoint-initdb.d/03_cti_migration.sql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tip_user -d tip_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: tip-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  tip-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tip-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://tip_user:tip_pass@postgres:5432/tip_db
+      REDIS_URL: redis://redis:6379
+      WAZUH_HOST: ${WAZUH_HOST}
+      WAZUH_PORT: ${WAZUH_PORT:-55000}
+      WAZUH_USER: ${WAZUH_USER}
+      WAZUH_PASS: ${WAZUH_PASS}
+      WAZUH_VERIFY_SSL: ${WAZUH_VERIFY_SSL:-false}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      OTX_API_KEY: ${OTX_API_KEY:-}
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      SECTOR: ${SECTOR:-banking}
+      REGION: ${REGION:-MENA}
+      AUTO_SYNC_ASSETS_FROM_WAZUH: ${AUTO_SYNC_ASSETS_FROM_WAZUH:-true}
+      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY:-}
+      HUGGINGFACE_MODEL: ${HUGGINGFACE_MODEL:-mistralai/Mistral-7B-Instruct-v0.2}
+      LLM_CACHE_TTL: ${LLM_CACHE_TTL:-3600}
+      SHUFFLE_WEBHOOK_URL: ${SHUFFLE_WEBHOOK_URL:-}
+      SOAR_SCORE_THRESHOLD: ${SOAR_SCORE_THRESHOLD:-75}
+      MISP_URL: ${MISP_URL:-}
+      MISP_API_KEY: ${MISP_API_KEY:-}
+      MISP_VERIFY_SSL: ${MISP_VERIFY_SSL:-false}
+    volumes:
+      - .:/app
+      - /app/venv
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

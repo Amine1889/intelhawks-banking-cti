@@ -1,0 +1,49 @@
+{
+  "evaluated_at": "2026-04-06T01:05:47.053898+00:00",
+  "ioc_reputation": {
+    "mae": 0.492,
+    "rmse": 1.298,
+    "r2": 0.9988,
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "f1_weighted": 1.0
+  },
+  "clustering": {
+    "silhouette": 0.4745,
+    "davies_bouldin": 1.2333,
+    "noise_ratio": 0.0315,
+    "n_clusters": 11
+  },
+  "priority_ranker": {
+    "accuracy": 0.935,
+    "f1_weighted": 0.9366,
+    "spearman_rho": 0.5397,
+    "kendall_tau": 0.4214
+  },
+  "behavioral_profiler": {
+    "server": {
+      "detection_rate": 1.0,
+      "false_positive_rate": 0.02,
+      "accuracy": 0.984,
+      "f1": 0.9615,
+      "precision": 0.9259,
+      "recall": 1.0
+    },
+    "workstation": {
+      "detection_rate": 1.0,
+      "false_positive_rate": 0.035,
+      "accuracy": 0.972,
+      "f1": 0.9346,
+      "precision": 0.8772,
+      "recall": 1.0
+    },
+    "user": {
+      "detection_rate": 1.0,
+      "false_positive_rate": 0.02,
+      "accuracy": 0.984,
+      "f1": 0.9615,
+      "precision": 0.9259,
+      "recall": 1.0
+    }
+  }
+}

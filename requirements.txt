@@ -1,0 +1,58 @@
+# =============================================================
+# TIP — Python Dependencies
+# =============================================================
+
+# Web framework
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+
+# Database
+asyncpg>=0.29.0
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Cache
+redis>=5.0.0
+
+# HTTP client
+httpx>=0.27.0
+requests>=2.31.0
+aiofiles>=23.2.0
+
+# ML stack
+scikit-learn>=1.4.0
+numpy>=1.26.0
+scipy>=1.13.0
+joblib>=1.4.0
+xgboost>=2.0.0
+shap>=0.44.0
+pandas>=2.2.0
+
+# Plotting (evaluation scripts)
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Scheduler
+apscheduler>=3.10.0
+
+# Data validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Threat intel / enrichment
+geoip2>=4.8.0
+python-whois>=0.9.4
+
+# File upload / multipart
+python-multipart>=0.0.9
+
+# LLM / NLP
+sentence-transformers>=2.7.0
+torch>=2.2.0
+
+# CTI pipeline additions
+feedparser>=6.0.10
+pyyaml>=6.0.1

@@ -1,0 +1,44 @@
+.env
+*.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# ML models (large binary files)
+ml/saved/*.joblib
+ml/datasets/real/*.npz
+ml/datasets/real/*.csv
+
+# Node
+tip-dashboard/node_modules/
+tip-dashboard/dist/
+
+# Docker
+*.log
+logs/
+
+# Runtime cache (re-downloaded automatically on startup)
+threat_landscape/.cache/
+
+# Local DB dumps / archives (not meant for version control)
+*.sql
+!db/*.sql
+*.zip
+
+# Claude Code local project settings
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

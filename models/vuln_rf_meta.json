@@ -1,0 +1,29 @@
+{
+  "trained_at": "2026-08-29T17:28:16.174431+00:00",
+  "n_samples": 105,
+  "model_version": "rf-v20260829",
+  "feature_importances": {
+    "cvss_score": 0.1207866990674541,
+    "epss_score": 0.1739482599800618,
+    "is_cisa_kev": 0.0008376195036736196,
+    "has_public_poc": 0.001213532440842938,
+    "asset_matched": 0.011181327139570457,
+    "asset_criticality": 0.011093134750551842,
+    "days_since_published": 0.0028210037838546143,
+    "days_since_modified": 0.002852781415803928,
+    "trending_in_news": 0.00031400142912434923,
+    "news_mention_count": 0.00039841998635831334,
+    "misp_matched": 0.00046897795986670124,
+    "banking_relevant": 0.668562309967126,
+    "poc_count": 0.0038970496289127874,
+    "cvss_attack_vector": 1.2499106171340385e-06,
+    "cvss_attack_complexity": 0.0,
+    "cvss_privileges_req": 1.7133842213008697e-06,
+    "cvss_user_interaction": 0.0009045993266886523,
+    "has_patch": 0.0007173203252714684
+  },
+  "metrics": {
+    "cv_r2_mean": 0.40758639991495527,
+    "cv_r2_std": 0.29243279126966887
+  }
+}

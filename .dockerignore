@@ -1,0 +1,14 @@
+.git
+.claude
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+logs/
+*.log
+*.sql
+*.zip
+threat_landscape/.cache/
+tip-dashboard/node_modules/
+tip-dashboard/dist/

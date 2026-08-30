@@ -1,0 +1,26 @@
+{
+  "trained_at": "2026-04-06T01:03:23.474324+00:00",
+  "ioc_reputation": {
+    "source": "REAL (AbuseIPDB=10000, Feodo=5, Tor=0)",
+    "mae": 0.492,
+    "r2": 0.999,
+    "n_train": 10625
+  },
+  "correlation_clustering": {
+    "n_alerts": 951,
+    "n_clusters": 11,
+    "n_noise": 30
+  },
+  "priority_ranker": {
+    "spearman_rho": 0.588,
+    "n_samples": 2000
+  },
+  "behavioral_profiler": {
+    "groups": [
+      "server",
+      "workstation",
+      "user"
+    ],
+    "samples_per_group": 500
+  }
+}

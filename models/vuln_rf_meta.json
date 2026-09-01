@@ -1,29 +1,29 @@
 {
-  "trained_at": "2026-08-29T17:28:16.174431+00:00",
-  "n_samples": 105,
-  "model_version": "rf-v20260829",
+  "trained_at": "2026-09-01T12:20:47.139792+00:00",
+  "n_samples": 165,
+  "model_version": "rf-v20260901",
   "feature_importances": {
-    "cvss_score": 0.1207866990674541,
-    "epss_score": 0.1739482599800618,
-    "is_cisa_kev": 0.0008376195036736196,
-    "has_public_poc": 0.001213532440842938,
-    "asset_matched": 0.011181327139570457,
-    "asset_criticality": 0.011093134750551842,
-    "days_since_published": 0.0028210037838546143,
-    "days_since_modified": 0.002852781415803928,
-    "trending_in_news": 0.00031400142912434923,
-    "news_mention_count": 0.00039841998635831334,
-    "misp_matched": 0.00046897795986670124,
-    "banking_relevant": 0.668562309967126,
-    "poc_count": 0.0038970496289127874,
-    "cvss_attack_vector": 1.2499106171340385e-06,
-    "cvss_attack_complexity": 0.0,
-    "cvss_privileges_req": 1.7133842213008697e-06,
-    "cvss_user_interaction": 0.0009045993266886523,
-    "has_patch": 0.0007173203252714684
+    "cvss_score": 0.12166394846556597,
+    "epss_score": 0.1630320555615711,
+    "is_cisa_kev": 0.00030753667678704597,
+    "has_public_poc": 0.001006782693390104,
+    "asset_matched": 0.008054906344141232,
+    "asset_criticality": 0.007914240286513302,
+    "days_since_published": 0.001956122544497447,
+    "days_since_modified": 0.0018087190044646425,
+    "trending_in_news": 0.0002547068579907893,
+    "news_mention_count": 0.0002225602582250027,
+    "misp_matched": 0.0001437721844943128,
+    "banking_relevant": 0.6910660041274337,
+    "poc_count": 0.0011748827350983664,
+    "cvss_attack_vector": 3.7087485498445315e-07,
+    "cvss_attack_complexity": 3.8202755884862987e-08,
+    "cvss_privileges_req": 5.190376925079051e-07,
+    "cvss_user_interaction": 0.0008273888895526966,
+    "has_patch": 0.000565445254971078
   },
   "metrics": {
-    "cv_r2_mean": 0.40758639991495527,
-    "cv_r2_std": 0.29243279126966887
+    "cv_r2_mean": -0.9089582263984111,
+    "cv_r2_std": 3.4141908115224107
   }
 }

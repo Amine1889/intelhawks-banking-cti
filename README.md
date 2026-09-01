@@ -12,6 +12,8 @@ gives concrete asset types (branches, ATMs, core banking servers) and a concrete
 sector-relevance filter to design around, instead of reasoning about threat
 scoring in the abstract.
 
+![CTI Intelligence Center](docs/screenshots/cti-intelligence.png)
+
 ## How data moves through it
 
 ```
@@ -40,6 +42,23 @@ feed — independent of whatever Wazuh is reporting.
 | Frontend | React 18 + Vite, TanStack Query, Recharts, Tailwind |
 | Real-time | Server-Sent Events + WebSocket |
 | Infra | Docker Compose (Postgres, Redis, API) |
+
+## Screenshots
+
+**Incidents** — scored, MITRE-tagged, correlated from raw Wazuh alerts:
+![Incidents](docs/screenshots/incidents.png)
+
+**IOC enrichment** — a live lookup, with the SHAP factor breakdown behind the score:
+![IOC Enrichment](docs/screenshots/ioc-enrichment.png)
+
+**Threat landscape** — sector-filtered CVEs plus tracked threat actors/TTPs targeting banking:
+![Threat Landscape](docs/screenshots/threat-landscape.png)
+
+**Campaigns** — DBSCAN-clustered incidents grouped by shared TTPs:
+![Campaigns](docs/screenshots/campaigns.png)
+
+**ML status** — which models are live, their training data, and per-component score weights:
+![ML Status](docs/screenshots/ml-status.png)
 
 ## Running it
 

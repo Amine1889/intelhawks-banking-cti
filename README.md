@@ -1,3 +1,7 @@
+> **Team project: IntelHawks (ESPRIT, 2025–2026), 6 members.**
+> Originally published at [bichiouyahya/wazuh-banking-cti](https://github.com/bichiouyahya/wazuh-banking-cti), re-shared here with the team's agreement.
+>
+> **My contribution:** configuration of the servers of the lab environment, and contribution to the development of the platform.
 # Banking Sector Threat Intelligence Platform
 
 A SOC (Security Operations Center) platform for ingesting, enriching, scoring, and
